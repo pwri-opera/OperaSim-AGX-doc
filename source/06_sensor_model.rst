@@ -1,10 +1,10 @@
 
-（工事中）センサモデルの追加方法
+センサモデルの追加方法
 ===============================
 
 Unity Sensorsパッケージのインストール方法
 ------------------------------------------
-OperaSim-PhysXでは、Field-Robotics-Japanがオープンソースとして公開しているUnitySensorsパッケージを使用しています。
+OperaSim-AGXでは、Field-Robotics-Japanがオープンソースとして公開しているUnitySensorsパッケージを使用しています。
 
 １．UnitySensors パッケージのインストール
 
