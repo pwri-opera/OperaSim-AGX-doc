@@ -36,7 +36,7 @@ ROS → Unity (建機へのコマンド)
      - 備考
    * - フロント (ブーム, アーム, バケット, 旋回) 動作指令
      - ``/車体名/front_cmd``
-     - ``com3_ros/msg/JointCmd``
+     - ``com3_msgs/msg/JointCmd``
      - 以下の順に指令値を格納::
 
          0: bucket_joint
@@ -45,14 +45,14 @@ ROS → Unity (建機へのコマンド)
          3: swing_joint
    * - 左右クローラへの動作指令
      - ``/車体名/track_cmd``
-     - ``com3_ros/msg/JointCmd``
+     - ``com3_msgs/msg/JointCmd``
      - 以下の順に指令値を格納::
 
          0: left_track
          1: right_track
    * - 車両中心の並進移動速度/回転速度指令
      - ``/車体名/cmd_vel``
-     - ``geometry_msg/msg/Twist``
+     - ``geometry_msgs/msg/Twist``
      - 並進速度・角速度指令
    * - 非常停止
      - ``/車体名/emg_stop_cmd``
@@ -92,7 +92,7 @@ Unity → ROS (建機の情報)
      - 地理座標系と対応づけたグローバル座標
    * - 油圧アクチュエータのメイン圧力
      - ``/車体名/main_fluid_pressure``
-     - ``com3_ros/sensor_msgs/FluidPressure``
+     - ``com3_msgs/msg/FluidPressureArray``
      - 以下の順で情報が格納される::
 
          0:  boom_up_main_pressure
@@ -112,8 +112,8 @@ Unity → ROS (建機の情報)
          14: assist_a_main_pressure
          15: assist_b_main_pressure
    * - 油圧アクチュエータのパイロット圧力
-     - ``/車体名/main_fluid_pressure``
-     - ``com3_ros/sensor_msgs/FluidPressure``
+     - ``/車体名/pilot_fluid_pressure``
+     - ``com3_msgs/msg/FluidPressureArray``
      - 以下の順で情報が格納される::
 
          0:  boom_up_pilot_pressure
@@ -138,7 +138,7 @@ Unity → ROS (建機の情報)
      - IMU 形式で上部旋回角を出力
    * - バケット内土量
      - ``/車体名/soil_volume``
-     - ``std_msg/msg/Float64``
+     - ``std_msgs/msg/Float64``
      - 推定土量
 
 
@@ -158,22 +158,22 @@ ROS → Unity (建機へのコマンド)
      - 備考
    * - 旋回, ダンプの動作指令
      - ``/車体名/rot_dump_cmd``
-     - ``com3_ros/msg/JointCmd``
-     - 以下の順で指令値を格納::
+     - ``com3_msgs/msg/JointCmd``
+     - 以下の順に指令値を格納::
 
          0: rotate_joint
          1: dump_joint
    * - 左右クローラへの動作指令
      - ``/車体名/track_cmd``
-     - ``com3_ros/msg/JointCmd``
-     - 以下の順で指令値を格納::
+     - ``com3_msgs/msg/JointCmd``
+     - 以下の順に指令値を格納::
 
          0: right_track
          1: left_track
    * - 走行ボリュームの動作指令
      - ``/車体名/track_volume_cmd``
-     - ``com3_ros/msg/JointCmd``
-     - 以下の順で指令値を格納::
+     - ``com3_msgs/msg/JointCmd``
+     - 以下の順に指令値を格納::
 
          0: forward_volume
          1: turn_volume
@@ -181,7 +181,7 @@ ROS → Unity (建機へのコマンド)
        それぞれの effort に ``-1.0 ~ 1.0`` の値を設定する。
    * - 車両中心の並進移動速度/回転速度指令
      - ``/車体名/cmd_vel``
-     - ``geometry_msg/msg/Twist``
+     - ``geometry_msgs/msg/Twist``
      - 並進速度・角速度指令
    * - 非常停止
      - ``/車体名/emg_stop_cmd``
@@ -219,19 +219,19 @@ Unity → ROS (建機の情報)
      - 
    * - 油圧アクチュエータのメイン圧力
      - ``/車体名/main_fluid_pressure``
-     - ``com3_ros/sensor_msgs/FluidPressure``
+     - ``com3_msgs/msg/FluidPressureArray``
      - - TBD
    * - 油圧アクチュエータのパイロット圧力
-     - ``/車体名/main_fluid_pressure``
-     - ``com3_ros/sensor_msgs/FluidPressure``
+     - ``/車体名/pilot_fluid_pressure``
+     - ``com3_msgs/msg/FluidPressureArray``
      - - TBD
    * - 上部構造体の旋回角度
      - ``/車体名/upper_body_rot``
-     - ``sensor_msggs/msg/Imu``
+     - ``sensor_msgs/msg/Imu``
      - -
    * - バケット内土量
      - ``/車体名/soil_volume``
-     - ``std_msg/msg/Float64``
+     - ``std_msgs/msg/Float64``
      - -
 
 
@@ -251,7 +251,7 @@ ROS → Unity (建機へのコマンド)
      - 備考
    * - ブレード (リフト, チルト, アングル) 動作指令
      - ``/車体名/blade_cmd``
-     - ``com3_ros/msg/JointCmd``
+     - ``com3_msgs/msg/JointCmd``
      - 配列に以下の順に指令値を格納::
 
          0: lift_joint
@@ -259,14 +259,14 @@ ROS → Unity (建機へのコマンド)
          2: angle_joint
    * - 左右クローラへの動作指令
      - ``/車体名/track_cmd``
-     - ``com3_ros/msg/JointCmd``
+     - ``com3_msgs/msg/JointCmd``
      - 配列に以下の順に指令値を格納::
 
          0: right_track
          1: left_track
    * - 車両中心の並進移動速度/回転速度指令
      - ``/車体名/cmd_vel``
-     - ``geometry_msg/msg/Twist``
+     - ``geometry_msgs/msg/Twist``
      - 並進速度・角速度指令
    * - 非常停止
      - ``/車体名/emg_stop_cmd``
@@ -305,7 +305,7 @@ Unity → ROS (建機の情報)
      - 
    * - 油圧アクチュエータのメイン圧力
      - ``/車体名/main_fluid_pressure``
-     - ``com3_ros/sensor_msgs/FluidPressure``
+     - ``com3_msgs/msg/FluidPressureArray``
      - 以下の順で情報が格納される::
 
          0: lift_up_main_pressure
@@ -315,8 +315,8 @@ Unity → ROS (建機の情報)
          4: angle_right_main_pressure
          5: angle_left_main_pressure
    * - 油圧アクチュエータのパイロット圧力
-     - ``/車体名/main_fluid_pressure``
-     - ``com3_ros/sensor_msgs/FluidPressure``
+     - ``/車体名/pilot_fluid_pressure``
+     - ``com3_msgs/msg/FluidPressureArray``
      - 以下の順で情報が格納される::
 
          0: lift_up_pilot_pressure
@@ -327,7 +327,7 @@ Unity → ROS (建機の情報)
          5: angle_left_pilot_pressure
    * - 上部構造体の旋回角度
      - ``/車体名/upper_body_rot``
-     - ``sensor_msggs/msg/Imu``
+     - ``sensor_msgs/msg/Imu``
      - -
 
 
