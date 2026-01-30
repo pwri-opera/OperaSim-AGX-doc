@@ -120,77 +120,10 @@ ROS 側との接続設定は、Unity Editor 上部のメニューから行いま
 .. image:: https://user-images.githubusercontent.com/24404939/159395478-46617a2f-b05c-4227-9fc9-d93712dc4b9f.jpg
    :alt: ROS Setting の画面イメージ
 
-6. ROS-TCP-Endpoint のセットアップ
------------------------------------
+6. ROS側セットアップ
+-----------------------
 
-ROS 側では、Unity と通信するために
-`ROS-TCP-Endpoint <https://github.com/Unity-Technologies/ROS-TCP-Endpoint>`_ をセットアップします。
-初回のみ、以下の手順でパッケージをクローン・ビルドしてください。
+ROS側のセットアップ（ROSのインストール、
+ROS-TCP-Endpoint のビルド、起動手順）は以下のページを参照してください。
 
-ROS 1 の場合
-^^^^^^^^^^^^
-
-.. code-block:: console
-
-   $ cd (rosワークスペース)/src
-   $ git clone https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git
-   $ cd ./ROS-TCP-Endpoint/
-   $ sudo chmod +x setup.py
-   $ ./setup.py
-   $ catkin build ros_tcp_endpoint
-   $ source ../../devel/setup.bash
-
-ROS 2 の場合
-^^^^^^^^^^^^
-
-.. code-block:: console
-
-   $ cd (ros2ワークスペース)/src
-   $ git clone -b main-ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git
-   $ cd ./ROS-TCP-Endpoint/
-   $ sudo chmod +x setup.py
-   $ ./setup.py
-   $ cd ../../
-   $ colcon build --packages-select ros_tcp_endpoint
-   $ . install/setup.bash
-
-7. ROS との連携の起動例
-------------------------
-
-1. ROS 側で通信エンドポイントを起動します。
-
-   ROS 1 の場合:
-
-   .. code-block:: console
-
-      $ roslaunch ros_tcp_endpoint endpoint.launch
-
-   ROS 2 の場合:
-
-   .. code-block:: console
-
-      $ ros2 launch ros_tcp_endpoint endpoint.launch
-
-   (必要に応じて ``--ros-args -p ROS_IP:=<your IP>`` 等の引数を指定してください)
-
-2. Unity Editor で Play ボタンを押し、シミュレーションを開始します。
-
-   .. image:: https://user-images.githubusercontent.com/24404939/159396113-993ff0b2-d2bb-4567-ac68-0eafc9f524ac.png
-      :alt: Unity Editor の再生ボタン
-
-3. 建設機械モデルに対応する ROS 2 パッケージ側の Unity 連携用 launch を起動します。
-
-   例: 油圧ショベル ZX120 (``zx120_ros2``) の場合
-
-   .. code-block:: console
-
-      $ ros2 launch zx120_unity zx120_standby.launch.py
-
-   例: クローラダンプ IC120 (``ic120_ros2``) の場合
-
-   .. code-block:: console
-
-      $ ros2 launch ic120_unity ic120_standby_ekf.launch.py
-
-上記が正常に動作していれば、OperaSim-AGX 上の建設機械と ROS 側ノード群との間で
-トピック通信が行われ、コマンド送信・状態取得が可能になります。
+- :doc:`08_ros_setup`
