@@ -12,6 +12,7 @@ OperaSim-AGX
 
    01_introduction
    02_install
+   08_ros_setup
    03_ros-topics-and-messages
    05_construction_machine_model
    06_sensor_model
